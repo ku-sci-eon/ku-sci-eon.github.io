@@ -3,48 +3,121 @@
 <head>
 <meta charset="utf-8">
 <title>E:ON 링크 페이지</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="제58대 고려대학교 이과대학 학생회 [E:ON]">
 <meta property="og:title" content="제58대 고려대학교 이과대학 학생회 [E:ON]">
 <meta property="og:description" content="신문고, 학생회장단 톡방, 학생회 자료를 한곳에서 볼 수 있어요.">
 <meta name="theme-color" content="#CCD8FF">
 <link rel="icon" href="logo.svg">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <style>
 @font-face{font-family:Pretendard;font-weight:500;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/woff2-subset/Pretendard-Medium.subset.woff2) format("woff2")}
 @font-face{font-family:Pretendard;font-weight:700;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/woff2-subset/Pretendard-Bold.subset.woff2) format("woff2")}
 @font-face{font-family:Pretendard;font-weight:800;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/woff2-subset/Pretendard-ExtraBold.subset.woff2) format("woff2")}
 @font-face{font-family:Pretendard;font-weight:900;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/woff2-subset/Pretendard-Black.subset.woff2) format("woff2")}
-:root{color-scheme:light;--ink:#3A1F5C}
+/* 공통 */
+:root{color-scheme:light;--ink:#3A1F5C;--deep:#5A369C;--violet:#7A4EDB;--pale:#DCD0FF}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;min-height:100vh;color:var(--ink);font:500 16px/1.45 Pretendard,"Apple SD Gothic Neo",sans-serif;letter-spacing:-.2px;word-break:keep-all;overflow-wrap:anywhere;
+body{margin:0;min-height:100vh;min-height:100dvh;color:var(--ink);font:500 16px/1.45 Pretendard,"Apple SD Gothic Neo",sans-serif;letter-spacing:-.2px;word-break:keep-all;overflow-wrap:anywhere;
 background:radial-gradient(ellipse 90% 340px at 0 0,rgba(204,216,255,.9),rgba(204,216,255,0)),radial-gradient(ellipse 60% 380px at 106% 34%,rgba(255,182,226,.6),rgba(255,182,226,0)),radial-gradient(ellipse 130% 92% at 70% 76%,#BBA4FF,#DCD0FF 42%,#F6F2FF) #DCD0FF}
-main{max-width:480px;margin:0 auto;padding:28px 20px 32px;display:flex;flex-direction:column;gap:26px}
-a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-decoration:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.logo{display:block;width:148px;height:auto;margin:0 0 8px -10px}
-h1{margin:0;font-size:19px;font-weight:800;line-height:1.35;letter-spacing:-.4px}
+h1,h2,p{margin:0}
 svg{flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-#now{position:relative;overflow:hidden;border-radius:28px;background:var(--ink);color:#fff;padding:24px 22px 22px}
+.logo{display:block;height:auto}
+h1{font-weight:800;line-height:1.35;letter-spacing:-.4px}
+#now{position:relative;overflow:hidden;border-radius:28px;background:var(--ink);color:#fff}
 #now[hidden]{display:none}
-#now .orbit{position:absolute;left:max(150px,100% - 200px);top:-6px;width:270px;stroke:#B39BFF}
+#now .orbit{position:absolute;stroke:#B39BFF}
 #now>:not(.orbit){position:relative}
-#now p{margin:0;font-size:15px;color:#EEE8FF}
-#now p.label{font-size:14px;font-weight:700;color:#DCD0FF}
-#now h2{margin:6px 0;font-size:32px;font-weight:900;line-height:1.2;letter-spacing:-.8px;white-space:pre-line}
-#now a{margin-top:18px;min-height:52px;border-radius:16px;background:#fff;color:var(--ink);font-size:17px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px}
+#now p{font-size:15px;color:#EEE8FF}
+#now p.label{font-size:14px;font-weight:700;color:var(--pale)}
+#now h2{margin:6px 0;font-weight:900;line-height:1.2;letter-spacing:-.8px;white-space:pre-line}
+#now a{min-height:52px;border-radius:16px;background:#fff;color:var(--ink);font-size:17px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px}
+#now a:active{background:var(--pale)}
 #now a:focus-visible{outline-color:#fff}
-#list{display:contents}
-#list h2{margin:0;font-size:16px;font-weight:800}
-#list h2::after{content:"";display:block;height:2px;margin-top:10px;border-radius:2px;background:linear-gradient(90deg,#5A369C,#7A4EDB 50%,rgba(175,149,233,.3))}
-.row{margin-top:10px;min-height:66px;padding:12px 18px;border-radius:20px;background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.8);display:flex;align-items:center;gap:14px;transition:background .15s}
-a.row:hover,a.row:active{background:rgba(255,255,255,.9)}
+#now p.app{margin-top:12px;font-size:14px}
+#list h2{font-size:16px;font-weight:800}
+.row{display:flex;align-items:center;gap:14px}
 .row span{flex:1}
 .row b{display:block;font-size:17px;font-weight:700;letter-spacing:-.3px}
 .row small{font-size:13px}
 .row em{flex:none;font-style:normal;font-size:13px;font-weight:700}
-footer{text-align:center}
-footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
-@media(prefers-reduced-motion:reduce){.row{transition:none}}
+.insta{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.qr{display:none}
+
+/* 휴대폰: 엄지로 누르는 큰 버튼 한 줄 */
+@media(max-width:699.98px){
+  main{max-width:480px;margin:0 auto;display:flex;flex-direction:column;gap:26px;
+    padding:calc(28px + env(safe-area-inset-top)) calc(20px + env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom)) calc(20px + env(safe-area-inset-left))}
+  .logo{width:148px;margin:0 0 8px -10px}
+  h1{font-size:19px}
+  #now{padding:24px 22px 22px}
+  #now .orbit{left:max(150px,100% - 200px);top:-6px;width:270px}
+  #now h2{font-size:32px}
+  #now a{margin-top:18px}
+  #list{display:contents}
+  #list h2::after{content:"";display:block;height:2px;margin-top:10px;border-radius:2px;background:linear-gradient(90deg,var(--deep),var(--violet) 50%,rgba(175,149,233,.3))}
+  .row{margin-top:10px;min-height:66px;padding:12px 18px;border-radius:20px;background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.8)}
+  a.row:active{background:#fff}
+  footer{text-align:center}
+}
+
+/* 태블릿과 PC: 두 갈래 목록을 나란히, 일정 칸은 가로로 */
+@media(min-width:700px){
+  main{margin:0 auto;padding:40px;display:grid;gap:32px}
+  #now{padding:36px;display:grid;grid-template-columns:1fr auto;align-items:end;column-gap:32px;min-height:250px}
+  #now .orbit{left:max(255px,100% - 460px);top:-34px;width:500px}
+  #now .what{align-self:end}
+  #now h2{font-size:44px;letter-spacing:-1.4px}
+  #now p{font-size:17px}
+  #now p.label{font-size:16px}
+  #now a{padding:0 28px;min-height:56px}
+  #now p.app{grid-column:1/-1}
+  #list{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+  #list h2{font-size:18px;padding-bottom:12px;border-bottom:2px solid var(--deep)}
+  .row{min-height:76px;padding:14px 12px;margin:0 -12px;border-radius:14px;position:relative}
+  .row+.row::before{content:"";position:absolute;left:12px;right:12px;top:0;height:1px;background:rgba(90,54,156,.25)}
+  a.row:active{background:#fff}
+}
+@media(min-width:700px) and (max-width:1079.98px){
+  main{max-width:900px}
+  header{display:flex;align-items:center;gap:20px}
+  .logo{width:210px;margin-left:-14px}
+  h1{font-size:22px}
+}
+
+/* PC: 왼쪽에 학생회 이름과 QR, 오른쪽에 내용. 스크롤 없이 한 화면 */
+@media(min-width:1080px){
+  main{max-width:1240px;min-height:100vh;grid-template:"head now" auto "head list" auto / 340px 1fr;column-gap:72px;row-gap:40px;align-content:center;padding:48px}
+  header{grid-area:head;display:flex;flex-direction:column}
+  #now{grid-area:now}
+  #list{grid-area:list}
+  main.quiet{grid-template:"head list" auto "foot list" auto / 340px 1fr}
+  main.quiet footer{grid-area:foot}
+  .logo{width:360px;margin:-20px 0 20px -26px}
+  h1{font-size:30px;letter-spacing:-1px;line-height:1.3;max-width:290px}
+  footer{grid-area:head;align-self:end;display:flex;align-items:center;gap:18px}
+  .qr{display:block;width:104px;height:104px;padding:10px;border-radius:14px;background:#fff}
+  footer p{display:block!important;font-size:14px}
+}
+footer p{display:none}
+
+/* 움직임: 마우스를 올리면 버튼이 반응하고, 손가락으로 누르면 살짝 눌립니다 */
+.row,#now a{transition:background .2s,transform .2s,box-shadow .2s}
+.row svg,.row span,#now a svg{transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+@media(hover:hover){
+  .row:hover{background:rgba(255,255,255,.85);box-shadow:0 8px 22px rgba(90,54,156,.16);transform:translateY(-2px)}
+  .row:hover svg:first-child{transform:scale(1.15) rotate(-8deg)}
+  .row:hover span{transform:translateX(3px)}
+  .row:hover svg:last-child{transform:translateX(5px)}
+  .row:hover::before,.row:hover+.row::before{opacity:0}
+  #now a:hover{background:#EEE8FF;transform:translateY(-2px);box-shadow:0 10px 26px rgba(0,0,0,.28)}
+  #now a:hover svg{transform:translate(4px,-4px)}
+  .insta:hover{text-decoration-thickness:2px}
+}
+a.row:active,#now a:active{transform:scale(.98)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
@@ -55,7 +128,10 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;f
   </header>
   <section id="now" hidden></section>
   <div id="list"></div>
-  <footer><a href="https://www.instagram.com/ku.sci_eon">@ku.sci_eon</a></footer>
+  <footer>
+    <svg class="qr" role="img" aria-label="이 페이지로 연결되는 QR 코드" viewBox="0 0 29 29"><path stroke="#3A1F5C" stroke-width="1" stroke-linecap="butt" d="M0 0.5h7m5 0h1m1 0h5m3 0h7m-29 1h1m5 0h1m3 0h1m2 0h2m4 0h1m2 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h1m3 0h2m3 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m1 0h1m2 0h2m2 0h2m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h6m2 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m1 0h1m1 0h1m1 0h2m1 0h3m1 0h1m2 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-20 1h3m1 0h2m2 0h2m1 0h1m-20 1h1m2 0h1m1 0h1m1 0h2m1 0h1m3 0h2m1 0h4m1 0h2m1 0h1m-27 1h6m2 0h2m2 0h1m1 0h3m1 0h1m3 0h3m2 0h2m-28 1h8m1 0h1m3 0h1m6 0h1m1 0h1m2 0h1m1 0h1m-29 1h2m1 0h1m3 0h2m2 0h2m2 0h7m5 0h2m-29 1h1m2 0h5m1 0h1m1 0h3m2 0h2m5 0h1m1 0h1m2 0h1m-29 1h2m1 0h1m1 0h1m1 0h1m1 0h2m4 0h2m1 0h1m3 0h1m1 0h1m1 0h1m1 0h1m-29 1h3m2 0h2m2 0h2m2 0h2m1 0h2m2 0h2m2 0h1m3 0h1m-28 1h2m1 0h1m2 0h2m1 0h8m1 0h1m1 0h3m1 0h1m-22 1h1m1 0h2m2 0h2m2 0h2m2 0h1m1 0h2m1 0h1m3 0h2m-29 1h3m2 0h1m1 0h2m4 0h1m2 0h1m1 0h1m1 0h5m3 0h1m-27 1h2m2 0h1m1 0h5m1 0h1m1 0h1m9 0h1m1 0h1m-27 1h4m1 0h2m2 0h1m2 0h1m2 0h3m3 0h3m1 0h2m-29 1h3m3 0h4m2 0h1m2 0h1m1 0h1m1 0h7m1 0h2m-21 1h4m1 0h8m3 0h1m1 0h1m1 0h1m-29 1h7m5 0h1m2 0h1m2 0h3m1 0h1m1 0h1m3 0h1m-29 1h1m5 0h1m3 0h4m1 0h1m3 0h2m3 0h2m2 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m4 0h3m2 0h6m2 0h1m-28 1h1m1 0h3m1 0h1m2 0h2m3 0h1m2 0h2m4 0h1m2 0h2m-28 1h1m1 0h3m1 0h1m3 0h6m1 0h1m1 0h3m3 0h4m-29 1h1m5 0h1m1 0h3m2 0h6m1 0h1m1 0h2m1 0h1m1 0h2m-29 1h7m2 0h1m1 0h1m5 0h2m1 0h2m2 0h2m1 0h1"/></svg>
+    <div><p>휴대폰으로 찍으면<br>이 페이지가 열려요.</p><a class="insta" href="https://www.instagram.com/ku.sci_eon">@ku.sci_eon</a></div>
+  </footer>
 </main>
 <script src="links.js"></script>
 <script>
@@ -75,13 +151,35 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;f
   // 한국 시간 기준 오늘 (YYYY-MM-DD)
   const today = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
 
+  // 인스타·카톡 같은 앱 안에서 열렸는지. 앱 안에서는 구글 로그인이 막힐 수 있어 바깥 브라우저로 보냅니다.
+  const ua = navigator.userAgent, android = /Android/i.test(ua);
+  const app = /KAKAOTALK/i.test(ua) ? '카카오톡' : /Instagram/i.test(ua) ? '인스타그램' : '';
+  const outside = url => app === '카카오톡' ? `kakaotalk://web/openExternal?url=${encodeURIComponent(url)}`
+    : app && android ? `intent://${url.replace(/^https:\/\//, '')}#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;S.browser_fallback_url=${encodeURIComponent(url)};end`
+    : url;
+  const help = !app ? '' : app === '인스타그램' && !android
+    ? '구글 로그인이 안 되면 화면 오른쪽 위 ··· 메뉴에서 외부 브라우저로 열어 주세요.'
+    : '구글 로그인이 필요해서 인터넷 앱으로 열려요.';
+
+  // 행성이 처음 한 번만 궤도를 돕니다. 움직임 줄이기를 켠 기기에서는 멈춰 있습니다.
+  const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const lap = still ? '' : '<animateMotion restart="whenNotActive" dur="2.4s" calcMode="spline" keyPoints="0;1" keyTimes="0;1" keySplines=".3 0 .1 1" path="M0 0a138 40 0 0 1 177.4-61.3a138 40 0 0 1-177.4 61.3"/>';
+
+  let shown;
   const drawNow = () => {
     const day = today(), n = NOW.find(x => x.start <= day && day <= x.end), box = document.getElementById('now');
+    if (n === shown && !box.hidden) return;
+    shown = n;
     box.hidden = !n;
+    document.querySelector('main').classList.toggle('quiet', !n);
+    const go = n && n.url && n.button;
     box.innerHTML = !n ? '' : `
-      <svg class="orbit" aria-hidden="true" viewBox="0 0 300 130"><ellipse cx="150" cy="65" rx="138" ry="40" transform="rotate(-10 150 65)" stroke-opacity=".5" stroke-width="1.5"/><circle cx="40" cy="104" r="8" fill="#B39BFF" stroke="none"/><circle cx="212" cy="22" r="3" fill="#B39BFF" stroke="none"/></svg>
-      <p class="label">${esc(n.label)}</p><h2>${esc(n.title)}</h2><p>${esc(n.text)}</p>
-      ${n.url && n.button ? `<a href="${esc(n.url)}">${esc(n.button)}${icon('out', 18)}</a>` : ''}`;
+      <svg class="orbit" aria-hidden="true" viewBox="0 0 300 130"><g transform="rotate(-10 150 65)"><ellipse cx="150" cy="65" rx="138" ry="40" stroke-opacity=".5" stroke-width="1.5"/><circle cx="61.3" cy="95.6" r="8" fill="#B39BFF" stroke="none">${lap}</circle></g></svg>
+      <div class="what"><p class="label">${esc(n.label)}</p><h2>${esc(n.title)}</h2><p>${esc(n.text)}</p></div>
+      ${go ? `<a href="${esc(n.login ? outside(n.url) : n.url)}">${esc(n.button)}${icon('out', 18)}</a>` : ''}
+      ${go && n.login && help ? `<p class="app">${help}</p>` : ''}`;
+    // 지원서 버튼에 마우스를 올리면 행성이 한 바퀴 더 돕니다.
+    box.querySelector('a')?.addEventListener('mouseenter', () => box.querySelector('animateMotion')?.beginElement());
   };
 
   const row = l => {
