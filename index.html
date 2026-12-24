@@ -37,7 +37,6 @@ h1 span{display:block}
 #now a{min-height:52px;border-radius:16px;background:#fff;color:var(--ink);font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:5px}
 #now a:active{background:var(--pale)}
 #now a:focus-visible{outline-color:#fff}
-#now p.app{margin-top:12px}
 #list h2{font-size:16px;font-weight:600}
 .row{display:flex;align-items:center;gap:14px}
 .row span{flex:1}
@@ -72,7 +71,6 @@ h1 span{display:block}
   #now p{font-size:16px}
   #now p.label{font-size:15px}
   #now a{padding:0 28px;min-height:56px}
-  #now p.app{grid-column:1/-1}
   #list{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
   #list h2{font-size:18px;padding-bottom:14px;border-bottom:1px solid var(--deep)}
   .row svg:first-child{margin-left:-1px}
@@ -157,9 +155,6 @@ h1 span{display:block}
   const outside = url => app === '카카오톡' ? `kakaotalk://web/openExternal?url=${encodeURIComponent(url)}`
     : app && android ? `intent://${url.replace(/^https:\/\//, '')}#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;S.browser_fallback_url=${encodeURIComponent(url)};end`
     : url;
-  const help = !app ? '' : app === '인스타그램' && !android
-    ? '구글 로그인이 안 되면 화면 오른쪽 위 ··· 메뉴에서 외부 브라우저로 열어 주세요.'
-    : '구글 로그인이 필요해서 인터넷 앱으로 열려요.';
 
   let shown;
   const drawNow = () => {
@@ -171,8 +166,7 @@ h1 span{display:block}
     const go = n && n.url && n.button;
     box.innerHTML = !n ? '' : `
       <div class="what"><p class="label">${go ? '<i></i>' : ''}${esc(n.label)}</p><h2>${esc(n.title)}</h2><p>${esc(n.text)}</p></div>
-      ${go ? `<a href="${esc(n.login ? outside(n.url) : n.url)}">${esc(n.button)}${icon('out', 18)}</a>` : ''}
-      ${go && n.login && help ? `<p class="app">${help}</p>` : ''}`;
+      ${go ? `<a href="${esc(n.login ? outside(n.url) : n.url)}">${esc(n.button)}${icon('out', 18)}</a>` : ''}`;
   };
 
   const row = l => {
