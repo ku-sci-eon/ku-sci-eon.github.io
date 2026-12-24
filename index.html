@@ -114,8 +114,15 @@ h1{font-weight:800;line-height:1.35;letter-spacing:-.4px}
   #now a:hover{background:#EEE8FF;transform:translateY(-2px);box-shadow:0 10px 26px rgba(0,0,0,.28)}
   #now a:hover svg{transform:translate(4px,-4px)}
   .insta:hover{text-decoration-thickness:2px}
+  a.row:active,#now a:active{transform:scale(.98)}
 }
-a.row:active,#now a:active{transform:scale(.98)}
+.row,#now a{-webkit-tap-highlight-color:transparent}
+.row.on{background:rgba(255,255,255,.95);transform:scale(.965);box-shadow:0 6px 18px rgba(90,54,156,.18)}
+.row.on svg:first-child{transform:scale(1.2) rotate(-10deg)}
+.row.on span{transform:translateX(4px)}
+.row.on svg:last-child{transform:translateX(7px)}
+#now a.on{background:var(--pale);transform:scale(.965)}
+#now a.on svg{transform:translate(5px,-5px)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -188,6 +195,19 @@ a.row:active,#now a:active{transform:scale(.98)}
   };
   document.getElementById('list').innerHTML =
     SECTIONS.map(s => `<section><h2>${esc(s.title)}</h2>${s.links.map(row).join('')}</section>`).join('');
+
+  // 휴대폰에서 누를 때의 움직임. 톡 눌러도 보이게 잠깐 유지하고, 화면을 넘기는 중이면 취소합니다.
+  let held, wait;
+  const press = () => { held?.classList.add('on'); if (held?.closest('#now')) held.closest('#now').querySelector('animateMotion')?.beginElement(); };
+  const drop = (el, ms) => el && setTimeout(() => el.classList.remove('on'), ms);
+  document.addEventListener('pointerdown', e => {
+    if (e.pointerType === 'mouse') return;
+    clearTimeout(wait); drop(held, 0);
+    held = e.target.closest('.row,#now a');
+    wait = setTimeout(press, 70);
+  });
+  document.addEventListener('pointerup', () => { if (!held) return; clearTimeout(wait); press(); drop(held, 320); held = null; });
+  document.addEventListener('pointercancel', () => { clearTimeout(wait); drop(held, 0); held = null; });
 
   drawNow();
   document.addEventListener('visibilitychange', drawNow); // 켜둔 채 날짜가 바뀌어도 맞게 표시
