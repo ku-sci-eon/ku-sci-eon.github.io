@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>E:ON 링크 페이지</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="제58대 고려대학교 이과대학 학생회 [E:ON]">
+<meta property="og:title" content="제58대 고려대학교 이과대학 학생회 [E:ON]">
+<meta property="og:description" content="신문고, 학생회장단 톡방, 학생회 자료를 한곳에서 볼 수 있어요.">
+<meta name="theme-color" content="#CCD8FF">
+<link rel="icon" href="logo.svg">
+<style>
+@font-face{font-family:Pretendard;font-weight:500;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/woff2-subset/Pretendard-Medium.subset.woff2) format("woff2")}
+@font-face{font-family:Pretendard;font-weight:700;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/woff2-subset/Pretendard-Bold.subset.woff2) format("woff2")}
+@font-face{font-family:Pretendard;font-weight:800;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/woff2-subset/Pretendard-ExtraBold.subset.woff2) format("woff2")}
+@font-face{font-family:Pretendard;font-weight:900;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/woff2-subset/Pretendard-Black.subset.woff2) format("woff2")}
+:root{color-scheme:light;--ink:#3A1F5C}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;color:var(--ink);font:500 16px/1.45 Pretendard,"Apple SD Gothic Neo",sans-serif;letter-spacing:-.2px;word-break:keep-all;overflow-wrap:anywhere;
+background:radial-gradient(ellipse 90% 340px at 0 0,rgba(204,216,255,.9),rgba(204,216,255,0)),radial-gradient(ellipse 60% 380px at 106% 34%,rgba(255,182,226,.6),rgba(255,182,226,0)),radial-gradient(ellipse 130% 92% at 70% 76%,#BBA4FF,#DCD0FF 42%,#F6F2FF) #DCD0FF}
+main{max-width:480px;margin:0 auto;padding:28px 20px 32px;display:flex;flex-direction:column;gap:26px}
+a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.logo{display:block;width:148px;height:auto;margin:0 0 8px -10px}
+h1{margin:0;font-size:19px;font-weight:800;line-height:1.35;letter-spacing:-.4px}
+svg{flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#now{position:relative;overflow:hidden;border-radius:28px;background:var(--ink);color:#fff;padding:24px 22px 22px}
+#now[hidden]{display:none}
+#now .orbit{position:absolute;left:max(150px,100% - 200px);top:-6px;width:270px;stroke:#B39BFF}
+#now>:not(.orbit){position:relative}
+#now p{margin:0;font-size:15px;color:#EEE8FF}
+#now p.label{font-size:14px;font-weight:700;color:#DCD0FF}
+#now h2{margin:6px 0;font-size:32px;font-weight:900;line-height:1.2;letter-spacing:-.8px;white-space:pre-line}
+#now a{margin-top:18px;min-height:52px;border-radius:16px;background:#fff;color:var(--ink);font-size:17px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px}
+#now a:focus-visible{outline-color:#fff}
+#list{display:contents}
+#list h2{margin:0;font-size:16px;font-weight:800}
+#list h2::after{content:"";display:block;height:2px;margin-top:10px;border-radius:2px;background:linear-gradient(90deg,#5A369C,#7A4EDB 50%,rgba(175,149,233,.3))}
+.row{margin-top:10px;min-height:66px;padding:12px 18px;border-radius:20px;background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.8);display:flex;align-items:center;gap:14px;transition:background .15s}
+a.row:hover,a.row:active{background:rgba(255,255,255,.9)}
+.row span{flex:1}
+.row b{display:block;font-size:17px;font-weight:700;letter-spacing:-.3px}
+.row small{font-size:13px}
+.row em{flex:none;font-style:normal;font-size:13px;font-weight:700}
+footer{text-align:center}
+footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+@media(prefers-reduced-motion:reduce){.row{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img class="logo" src="logo.svg" alt="E:ON" width="1560" height="760">
+    <h1>제58대 고려대학교 이과대학 학생회</h1>
+  </header>
+  <section id="now" hidden></section>
+  <div id="list"></div>
+  <footer><a href="https://www.instagram.com/ku.sci_eon">@ku.sci_eon</a></footer>
+</main>
+<script src="links.js"></script>
+<script>
+{
+  const icons = {
+    mail: '<path d="M4 5h16v14H4z"/><path d="M4 7l8 6 8-6"/>',
+    talk: '<path d="M12 4c5 0 9 3 9 7s-4 7-9 7c-1 0-2-.1-2.900-.4L5 20l.8-3.600C4 15.100 3 13.200 3 11c0-4 4-7 9-7z"/>',
+    doc: '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>',
+    rule: '<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/>',
+    mic: '<path d="M9 4h6v9a3 3 0 0 1-6 0z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+    go: '<path d="M9 5l7 7-7 7"/>',
+    out: '<path d="M7 17L17 7M9 7h8v8"/>',
+  };
+  const icon = (name, size) => `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24">${icons[name] || ''}</svg>`;
+  const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+
+  // 한국 시간 기준 오늘 (YYYY-MM-DD)
+  const today = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+
+  const drawNow = () => {
+    const day = today(), n = NOW.find(x => x.start <= day && day <= x.end), box = document.getElementById('now');
+    box.hidden = !n;
+    box.innerHTML = !n ? '' : `
+      <svg class="orbit" aria-hidden="true" viewBox="0 0 300 130"><ellipse cx="150" cy="65" rx="138" ry="40" transform="rotate(-10 150 65)" stroke-opacity=".5" stroke-width="1.5"/><circle cx="40" cy="104" r="8" fill="#B39BFF" stroke="none"/><circle cx="212" cy="22" r="3" fill="#B39BFF" stroke="none"/></svg>
+      <p class="label">${esc(n.label)}</p><h2>${esc(n.title)}</h2><p>${esc(n.text)}</p>
+      ${n.url && n.button ? `<a href="${esc(n.url)}">${esc(n.button)}${icon('out', 18)}</a>` : ''}`;
+  };
+
+  const row = l => {
+    const inner = `${icon(l.icon, 22)}<span><b>${esc(l.title)}</b><small>${esc(l.text)}</small></span>`;
+    return l.url ? `<a class="row" href="${esc(l.url)}">${inner}${icon('go', 18)}</a>`
+                 : `<div class="row">${inner}${SHOW_SOON ? '<em>준비 중</em>' : icon('go', 18)}</div>`;
+  };
+  document.getElementById('list').innerHTML =
+    SECTIONS.map(s => `<section><h2>${esc(s.title)}</h2>${s.links.map(row).join('')}</section>`).join('');
+
+  drawNow();
+  document.addEventListener('visibilitychange', drawNow); // 켜둔 채 날짜가 바뀌어도 맞게 표시
+}
+</script>
+</body>
+</html>
