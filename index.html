@@ -6,17 +6,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="제58대 고려대학교 이과대학 학생회 [E:ON]">
 <meta property="og:title" content="제58대 고려대학교 이과대학 학생회 [E:ON]">
-<meta property="og:description" content="신문고, 학생회장단 톡방, 학생회 자료를 한곳에서 볼 수 있어요.">
+<meta property="og:description" content="신문고, 학생회장단 톡방, 학생회 자료 모음">
 <meta name="theme-color" content="#CCD8FF">
 <link rel="icon" href="logo.svg">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <style>
 @font-face{font-family:Pretendard;font-weight:500;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/woff2-subset/Pretendard-Medium.subset.woff2) format("woff2")}
 @font-face{font-family:Pretendard;font-weight:700;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/woff2-subset/Pretendard-Bold.subset.woff2) format("woff2")}
-@font-face{font-family:Pretendard;font-weight:800;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/woff2-subset/Pretendard-ExtraBold.subset.woff2) format("woff2")}
-@font-face{font-family:Pretendard;font-weight:900;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/woff2-subset/Pretendard-Black.subset.woff2) format("woff2")}
+@font-face{font-family:Pretendard;font-weight:600;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/woff2-subset/Pretendard-SemiBold.subset.woff2) format("woff2")}
 /* 공통 */
-:root{color-scheme:light;--ink:#3A1F5C;--deep:#5A369C;--violet:#7A4EDB;--pale:#DCD0FF}
+:root{color-scheme:light;--ink:#3A1F5C;--deep:#5A369C;--violet:#7A4EDB;--pale:#DCD0FF;--soft:#5E4487}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;min-height:100vh;min-height:100dvh;color:var(--ink);font:500 16px/1.45 Pretendard,"Apple SD Gothic Neo",sans-serif;letter-spacing:-.2px;word-break:keep-all;overflow-wrap:anywhere;
 background:radial-gradient(ellipse 90% 340px at 0 0,rgba(204,216,255,.9),rgba(204,216,255,0)),radial-gradient(ellipse 60% 380px at 106% 34%,rgba(255,182,226,.6),rgba(255,182,226,0)),radial-gradient(ellipse 130% 92% at 70% 76%,#BBA4FF,#DCD0FF 42%,#F6F2FF) #DCD0FF}
@@ -27,7 +26,7 @@ svg{flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:roun
 .logo{display:block;height:auto}
 h1{font-weight:600;line-height:1.35;letter-spacing:-.4px;color:#29256A}
 h1 span{display:block}
-#now{position:relative;overflow:hidden;border-radius:28px;background:var(--ink);color:#fff}
+#now{position:relative;overflow:hidden;border-radius:28px;background:linear-gradient(160deg,#442569,#351B56);color:#fff;box-shadow:0 22px 44px -22px rgba(58,31,92,.5)}
 #now[hidden]{display:none}
 #now p{font-size:14px;font-weight:500;color:#CFC2F2}
 #now p.label{display:flex;align-items:center;gap:10px;font-weight:600;color:#fff}
@@ -35,20 +34,21 @@ h1 span{display:block}
 .label i::after{content:"";position:absolute;inset:0;border-radius:50%;background:#7BEBC0;animation:air 1.5s ease-out infinite}
 @keyframes air{from{transform:scale(1);opacity:.8}75%,to{transform:scale(2.9);opacity:0}}
 #now h2{margin:8px 0 6px;font-weight:700;line-height:1.25;letter-spacing:-.6px;white-space:pre-line}
-#now a{min-height:52px;border-radius:16px;background:#fff;color:var(--ink);font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px}
+#now a{min-height:52px;border-radius:16px;background:#fff;color:var(--ink);font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:5px}
 #now a:active{background:var(--pale)}
 #now a:focus-visible{outline-color:#fff}
 #now p.app{margin-top:12px}
-#list h2{font-size:16px;font-weight:800}
+#list h2{font-size:16px;font-weight:600}
 .row{display:flex;align-items:center;gap:14px}
 .row span{flex:1}
-.row b{display:block;font-size:17px;font-weight:700;letter-spacing:-.3px}
-.row small{font-size:13px}
+.row b{display:block;font-size:17px;font-weight:600;letter-spacing:-.3px}
+.row small{display:block;margin-top:2px;font-size:13px;color:var(--soft)}
+.row svg:last-child{color:var(--deep)}
 .row em{flex:none;font-style:normal;font-size:13px;font-weight:700}
 
 /* 휴대폰: 엄지로 누르는 큰 버튼 한 줄 */
 @media(max-width:699.98px){
-  main{max-width:480px;margin:0 auto;display:flex;flex-direction:column;gap:26px;
+  main{max-width:480px;margin:0 auto;display:flex;flex-direction:column;gap:34px;
     padding:calc(28px + env(safe-area-inset-top)) calc(20px + env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom)) calc(20px + env(safe-area-inset-left))}
   header{display:flex;flex-direction:row-reverse;align-items:center;justify-content:space-between}
   .logo{width:172px;margin-right:-12px}
@@ -58,14 +58,15 @@ h1 span{display:block}
   #now h2+p{font-size:16px}
   #now a{margin-top:28px;min-height:54px}
   #list{display:contents}
-  #list h2::after{content:"";display:block;height:2px;margin-top:10px;border-radius:2px;background:linear-gradient(90deg,var(--deep),var(--violet) 50%,rgba(175,149,233,.3))}
-  .row{margin-top:10px;min-height:66px;padding:12px 18px;border-radius:20px;background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.8)}
+  #list h2::after{content:"";display:block;height:1px;margin:12px 0 14px;border-radius:2px;background:linear-gradient(90deg,var(--deep),var(--violet) 50%,rgba(175,149,233,.3))}
+  .row{min-height:70px;padding:13px 18px;border-radius:20px;background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.8)}
+  .row+.row{margin-top:10px}
   a.row:active{background:#fff}
 }
 
 /* 태블릿과 PC: 두 갈래 목록을 나란히, 일정 칸은 가로로 */
 @media(min-width:700px){
-  main{margin:0 auto;padding:40px;display:grid;gap:32px}
+  main{margin:0 auto;padding:40px;display:grid;gap:40px}
   #now{padding:44px;display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:32px;min-height:164px}
   #now h2{margin:18px 0 12px;font-size:34px;letter-spacing:-1.1px}
   #now p{font-size:16px}
@@ -73,8 +74,10 @@ h1 span{display:block}
   #now a{padding:0 28px;min-height:56px}
   #now p.app{grid-column:1/-1}
   #list{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
-  #list h2{font-size:18px;padding-bottom:12px;border-bottom:2px solid var(--deep)}
-  .row{min-height:76px;padding:14px 12px;margin:0 -12px;border-radius:14px;position:relative}
+  #list h2{font-size:18px;padding-bottom:14px;border-bottom:1px solid var(--deep)}
+  .row svg:first-child{margin-left:-1px}
+  .row svg:last-child{margin-right:-5px}
+  .row{min-height:80px;padding:14px 12px;margin:0 -12px;border-radius:14px;position:relative}
   .row+.row::before{content:"";position:absolute;left:12px;right:12px;top:0;height:1px;background:rgba(90,54,156,.25)}
   a.row:active{background:#fff}
 }
@@ -88,7 +91,7 @@ h1 span{display:block}
 
 /* PC: 왼쪽에 학생회 이름, 오른쪽에 내용. 스크롤 없이 한 화면 */
 @media(min-width:1080px){
-  main{max-width:1240px;min-height:100vh;grid-template:"head now" auto "head list" auto / 340px 1fr;column-gap:72px;row-gap:40px;align-content:center;padding:48px}
+  main{max-width:1240px;min-height:100vh;grid-template:"head now" auto "head list" auto / 340px 1fr;column-gap:72px;row-gap:44px;align-content:center;padding:48px}
   header{grid-area:head;align-self:center}
   #now{grid-area:now}
   #list{grid-area:list}
@@ -129,7 +132,7 @@ h1 span{display:block}
   <section id="now" hidden></section>
   <div id="list"></div>
 </main>
-<script src="links.js"></script>
+<script src="links.js?v=5"></script>
 <script>
 {
   const icons = {
@@ -157,7 +160,6 @@ h1 span{display:block}
   const help = !app ? '' : app === '인스타그램' && !android
     ? '구글 로그인이 안 되면 화면 오른쪽 위 ··· 메뉴에서 외부 브라우저로 열어 주세요.'
     : '구글 로그인이 필요해서 인터넷 앱으로 열려요.';
-
 
   let shown;
   const drawNow = () => {
