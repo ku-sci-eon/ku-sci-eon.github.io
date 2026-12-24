@@ -27,6 +27,5 @@ const SECTIONS = [
   { title: "학생회 자료", links: [
     { icon: "doc", title: "[E:ON] 정책자료집", text: "공약 전체 보기", url: "" },
     { icon: "rule", title: "학생회 회칙 및 세칙", text: "이과대학 학생회 규정", url: "" },
-    { icon: "mic", title: "이과대in터뷰", text: "인터뷰 모아 보기", url: "" },
   ]},
 ];
